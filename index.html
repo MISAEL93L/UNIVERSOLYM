@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Te amo Luz ❤️</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.157.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+  overflow: hidden; 
+  background: radial-gradient(circle, #330000 0%, #110000 50%, #000000 100%);
+  font-family: 'Arial Black', Arial, sans-serif; height: 100vh; position: fixed; width: 100%;
+  cursor: pointer;
+}
+#canvas { 
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; 
+  pointer-events: none;
+}
+
+/* 📱 RESPONSIVE - MÓVIL PRIMERO */
+h1 {
+  position: absolute; left: 50%; top: 10%; transform: translateX(-50%); z-index: 100;
+  color: #fff; 
+  /* ✅ RESPONSIVE FUENTE */
+  font-size: clamp(2rem, 6vw, 4rem); 
+  text-align: center;
+  text-shadow: 0 0 40px #ff0000, 0 0 60px #ff4444; 
+  animation: titleGlow 2s infinite alternate; font-weight: 900; letter-spacing: 3px;
+  transition: all 0.6s ease;
+}
+h1.moved-up {
+  top: 2% !important; 
+}
+@keyframes titleGlow {
+  0% { text-shadow: 0 0 30px #ff0000; }
+  100% { text-shadow: 0 0 50px #ff0000, 0 0 70px #ff4444; }
+}
+
+/* 📱 BOTÓN MÓVIL PERFECTO */
+.btn {
+  position: absolute; bottom: 5vh; left: 50%; transform: translateX(-50%); z-index: 1000; 
+  /* ✅ RESPONSIVE TAMAÑO */
+  width: clamp(220px, 75vw, 280px); 
+  height: clamp(50px, 12vw, 70px);
+  padding: 0 20px;
+  background: linear-gradient(135deg, #ff69b4, #ff1493); 
+  border: none; border-radius: 40px; cursor: pointer; color: white; 
+  font-size: clamp(1.1rem, 4vw, 1.6rem); font-weight: bold; 
+  box-shadow: 0 15px 35px rgba(255,20,147,0.7);
+  transition: all 0.4s ease; display: flex; align-items: center; justify-content: center;
+  gap: 8px; min-height: 50px;
+}
+.btn:hover, .btn:active { 
+  transform: translateX(-50%) scale(1.05) !important; 
+  box-shadow: 0 20px 45px rgba(255,20,147,0.9); 
+}
+.btn i { 
+  font-size: clamp(1.4rem, 5vw, 2rem); 
+  animation: pulseIcon 2s infinite; 
+}
+@keyframes pulseIcon { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+#cardModal {
+  display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 999;
+  background: rgba(0,0,0,0.4); backdrop-filter: blur(1px);
+}
+#cardContainer {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1000;
+  perspective: 1200px; width: 100%; padding: 0 15px; box-sizing: border-box;
+}
+#cardContent {
+  /* ✅ MÓVIL PERFECTO */
+  position: relative; 
+  width: 100%; max-width: clamp(300px, 85vw, 550px); 
+  max-height: 70vh; padding: clamp(25px, 8vw, 50px) clamp(20px, 6vw, 35px);
+  margin: 0 auto; overflow-y: auto; /* ✅ SCROLL MÓVIL */
+  background: linear-gradient(135deg, rgba(255,20,147,0.12), rgba(138,43,226,0.12)); 
+  border: 2px solid rgba(255,105,180,0.5); border-radius: 25px;
+  color: #fff; 
+  font-size: clamp(1.3rem, 4.5vw, 1.8rem); /* ✅ TEXTO RESPONSIVE */
+  text-align: center; line-height: 1.4; letter-spacing: 0.2px;
+  box-shadow: 0 20px 80px rgba(255,20,147,0.4);
+  font-family: 'Georgia', serif;
+  animation: cardMagic 0.8s ease-out forwards, cardFloat 6s ease-in-out infinite, cardGlow 3s ease-in-out infinite alternate;
+  transform-style: preserve-3d;
+}
+@keyframes cardMagic {
+  0% { opacity: 0; transform: scale(0.5) rotateX(60deg); }
+  50% { opacity: 0.8; transform: scale(1.05) rotateX(5deg); }
+  100% { opacity: 1; transform: scale(1) rotateX(0deg); }
+}
+@keyframes cardFloat {
+  0%, 100% { transform: scale(1) translateY(0px) rotateX(0deg); }
+  50% { transform: scale(1.02) translateY(-12px) rotateX(4deg); }
+}
+@keyframes cardGlow {
+  0% { box-shadow: 0 15px 60px rgba(255,20,147,0.4), 0 0 40px rgba(255,105,180,0.3), inset 0 0 20px rgba(255,255,255,0.1); }
+  100% { box-shadow: 0 25px 100px rgba(255,20,147,0.7), 0 0 80px rgba(255,105,180,0.6), inset 0 0 30px rgba(255,255,255,0.2); }
+}
+
+/* 📱 BOTONES MÓVIL */
+.closeCard {
+  position: absolute; top: -15px; right: -15px; width: clamp(35px, 10vw, 45px); height: clamp(35px, 10vw, 45px);
+  background: linear-gradient(135deg, #ff1493, #ff69b4); border: none; border-radius: 50%;
+  color: #fff; font-size: clamp(1.2rem, 4vw, 1.6rem); cursor: pointer; 
+  box-shadow: 0 8px 25px rgba(255,20,147,0.8);
+  display: flex; align-items: center; justify-content: center; transition: all 0.3s;
+}
+.closeCard:hover, .closeCard:active { 
+  transform: scale(1.2) rotate(90deg); 
+  box-shadow: 0 12px 35px rgba(255,20,147,1); 
+}
+.nextCard {
+  position: absolute; bottom: -55px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, #ff69b4, #ff1493); border: none; color: #fff; 
+  padding: clamp(10px, 3vw, 15px) 25px; border-radius: 30px; cursor: pointer; 
+  font-size: clamp(1rem, 3.5vw, 1.2rem); font-weight: bold; 
+  box-shadow: 0 10px 25px rgba(255,20,147,0.7); transition: all 0.3s; white-space: nowrap;
+}
+.nextCard:hover, .nextCard:active { 
+  transform: translateX(-50%) scale(1.1); 
+  box-shadow: 0 15px 35px rgba(255,20,147,1); 
+}
+
+/* 📱 ORIENTACIÓN HORIZONTAL */
+@media (orientation: landscape) and (max-height: 500px) {
+  h1 { top: 2% !important; font-size: clamp(1.5rem, 8vw, 3rem); }
+  .btn { bottom: 3vh; width: clamp(200px, 60vw, 250px); }
+  #cardContent { max-height: 75vh; padding: 25px 20px; font-size: clamp(1.1rem, 4vw, 1.5rem); }
+}
+</style>
+</head>
+<body>
+<h1 id="title" class="title">Te amo Luz ❤️</h1>
+<button class="btn" id="cardBtn">
+  <i class="fas fa-heart"></i> Haz clic aquí mi vida
+</button>
+<div id="cardModal">
+  <div id="cardContainer">
+    <button class="closeCard" id="closeCard">&times;</button>
+    <div id="cardContent"></div>
+    <button class="nextCard" id="nextCard">Siguiente carta ❤️</button>
+  </div>
+</div>
+<canvas id="canvas"></canvas>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x110000, 250, 1800);
+
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 2500);
+const renderer = new THREE.WebGLRenderer({ 
+  canvas: document.getElementById('canvas'), 
+  antialias: true 
+});
+renderer.setSize(window.innerWidth, window.innerHeight);
+
+// Universo móvil optimizado
+const starsGeometry = new THREE.BufferGeometry();
+const starsCount = window.innerWidth < 768 ? 20000 : 60000; // Menos estrellas en móvil
+const starPositions = new Float32Array(starsCount * 3);
+for(let i = 0; i < starsCount * 3; i += 3) {
+  const radius = 500 + Math.random() * 600;
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos(2 * Math.random() - 1);
+  starPositions[i] = radius * Math.sin(phi) * Math.cos(theta);
+  starPositions[i+1] = radius * Math.sin(phi) * Math.sin(theta);
+  starPositions[i+2] = radius * Math.cos(phi);
+}
+starsGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+const starsMaterial = new THREE.PointsMaterial({ 
+  color: 0xff6666, 
+  size: window.innerWidth < 768 ? 2 : 3.5, 
+  transparent: true, 
+  opacity: 0.9 
+});
+const stars = new THREE.Points(starsGeometry, starsMaterial);
+scene.add(stars);
+
+// Corazón optimizado
+const heartGeometry = new THREE.BufferGeometry();
+const heartVertices = [];
+const heartResolution = window.innerWidth < 768 ? 32 : 64;
+for(let i = 0; i <= heartResolution; i++) {
+  const t = (i / heartResolution) * Math.PI * 2;
+  const x = 16 * Math.pow(Math.sin(t), 3);
+  const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+  const z = 0;
+  heartVertices.push(x, y, z);
+  heartVertices.push(x * 0.85, y * 0.85, 15);
+}
+const indices = [];
+for(let i = 0; i < heartResolution; i++) {
+  const a = i * 2, b = i * 2 + 2, c = i * 2 + 1, d = i * 2 + 3;
+  indices.push(a, b, c, b, d, c);
+}
+heartGeometry.setAttribute('position', new THREE.Float32BufferAttribute(heartVertices, 3));
+heartGeometry.setIndex(indices);
+heartGeometry.computeVertexNormals();
+const heartMaterial = new THREE.MeshStandardMaterial({ 
+  color: 0xff0000, metalness: 0.3, roughness: 0.1, emissive: 0x660000, emissiveIntensity: 0.6 
+});
+const heart = new THREE.Mesh(heartGeometry, heartMaterial);
+heart.position.set(0, -8, 0);
+heart.scale.set(window.innerWidth < 768 ? 3.5 : 4.5, window.innerWidth < 768 ? 3.5 : 4.5, window.innerWidth < 768 ? 3.5 : 4.5);
+scene.add(heart);
+
+const ambientLight = new THREE.AmbientLight(0x550000, 0.8);
+scene.add(ambientLight);
+const dirLight = new THREE.DirectionalLight(0xff4444, 1.0);
+dirLight.position.set(80, 80, 80);
+scene.add(dirLight);
+const heartGlow = new THREE.PointLight(0xff2222, 3, 600);
+heartGlow.position.set(0, 40, 80);
+scene.add(heartGlow);
+
+camera.position.z = window.innerWidth < 768 ? 350 : 450;
+camera.position.y = 15;
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.5;
+controls.enablePan = false;
+controls.enableZoom = false;
+
+function animate(time) {
+  requestAnimationFrame(animate);
+  stars.rotation.y += 0.0004;
+  heart.rotation.y += 0.008;
+  const pulse = 1 + 0.12 * Math.sin(time * 0.0028);
+  heart.scale.setScalar(pulse);
+  heartGlow.position.x = Math.sin(time * 0.0015) * 25;
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate(0);
+
+// Música
+const audio = new Audio('inicio/mus/miMusica.mp3');
+audio.loop = true;
+audio.volume = 0.6;
+let musicPlaying = false;
+
+function playMusic() {
+  if (!musicPlaying) {
+    audio.currentTime = 0;
+    audio.play().then(() => {
+      musicPlaying = true;
+    }).catch(e => {
+      setTimeout(playMusic, 300);
+    });
+  }
+}
+
+// Elementos
+const title = document.getElementById('title');
+const cardBtn = document.getElementById('cardBtn');
+const cardModal = document.getElementById('cardModal');
+const cardContent = document.getElementById('cardContent');
+const closeCard = document.getElementById('closeCard');
+const nextCard = document.getElementById('nextCard');
+
+const romanticPhrases = [
+  "Mi amor Luz, para mí no hay nadie mejor que tú en todo el universo. Ni hoy, ni mañana, siempre serás tú.",
+  "La vida me regaló un pedacito de cielo, y ese eres tú. Qué orgullo tenerte a mi lado, mi mujer hermosa.",
+  "Quédate conmigo y sé mi último amor. Lo mejor de mi vida ha sido conocerte.",
+  "Amarte ha sido hermoso, cada día te quiero más por todos esos detalles que adoro de ti.",
+  "Pensar en ti hace que mi mundo brille como las estrellas. Eres mi luz favorita.",
+  "Cada día contigo es como flotar entre estrellas. Te amo más de lo que las palabras dicen.",
+  "Tu sonrisa ilumina mi universo entero. Gracias por ser tú, mi vida.",
+  "No imagino mi cielo sin ti. Eres mi estrella más brillante, Luz."
+];
+
+let currentCardIndex = 0;
+
+function showCard(index) {
+  cardContent.style.animation = 'none';
+  setTimeout(() => {
+    cardContent.style.animation = 'cardMagic 0.8s ease-out forwards, cardFloat 6s ease-in-out infinite, cardGlow 3s ease-in-out infinite alternate';
+  }, 10);
+  cardContent.textContent = romanticPhrases[index];
+  currentCardIndex = index;
+}
+
+cardBtn.onclick = () => {
+  title.classList.add('moved-up');
+  cardBtn.style.display = 'none';
+  currentCardIndex = 0;
+  showCard(0);
+  cardModal.style.display = 'block';
+  playMusic();
+};
+
+nextCard.onclick = () => {
+  currentCardIndex = (currentCardIndex + 1) % romanticPhrases.length;
+  showCard(currentCardIndex);
+};
+
+closeCard.onclick = () => {
+  title.classList.remove('moved-up');
+  cardBtn.style.display = 'flex';
+  cardModal.style.display = 'none';
+  audio.pause();
+  audio.currentTime = 0;
+  musicPlaying = false;
+};
+
+cardModal.onclick = (e) => {
+  if (e.target === cardModal) {
+    title.classList.remove('moved-up');
+    cardBtn.style.display = 'flex';
+    cardModal.style.display = 'none';
+    audio.pause();
+    audio.currentTime = 0;
+    musicPlaying = false;
+  }
+};
+
+window.onresize = () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+};
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
